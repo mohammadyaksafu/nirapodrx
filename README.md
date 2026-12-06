@@ -8,7 +8,7 @@ An AI copilot for Bangladesh's ~2 lakh retail pharmacies. It reads handwritten p
 - **UN SDG:** Target **3.d** (health-risk reduction, incl. antimicrobial resistance, indicator 3.d.2). Secondary: **3.8** (access to safe, quality medicines)
 - **Live prototype:** https://mohammadyaksafu.github.io/nirapodrx/
 - **Pitch deck:** https://drive.google.com/file/d/1n9OsFcBJjxloUA0xAcbjgpiVcbLZ-XLn/view?usp=sharing
-- **Video:** <YouTube link>
+- **Video:** https://youtu.be/YkAUTBQivPc
 
 ## Round 1 status
 This repository currently contains **only the static frontend mockup and documentation**, as required by rulebook §5.3. All on-screen data is simulated. Backend, database and AI code will be written during the official build window (11–20 Dec 2026).
