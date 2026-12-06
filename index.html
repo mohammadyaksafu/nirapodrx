@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NirapodRx — Safe medicine at every corner pharmacy (Prototype)</title>
+<meta name="description" content="Static frontend prototype for Aethermind 2026 Round 1. Data is simulated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f1; --card:#fff; --ink:#0f1f1a; --muted:#5b6b66; --line:#dde6e2;
+  --brand:#0b7a5c; --brand-2:#0e9c75; --brand-soft:#e3f4ee;
+  --red:#c8372d; --red-soft:#fde9e7; --amber:#b86e00; --amber-soft:#fff3dc;
+  --blue:#1f5fbf; --blue-soft:#e6eefb;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;gap:40px;align-items:center;justify-content:center;padding:32px 16px}
+.bn{font-family:"Hind Siliguri",Inter,sans-serif}
+/* side panel (desktop only) */
+.side{max-width:360px}
+.side h1{font-size:34px;line-height:1.1;letter-spacing:-.02em}
+.side h1 span{color:var(--brand)}
+.side p{color:var(--muted);margin:14px 0;line-height:1.55}
+.side ol{margin:18px 0 0 18px;color:var(--muted);line-height:1.9;font-size:14px}
+.side ol b{color:var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--brand);background:var(--brand-soft);padding:5px 10px;border-radius:99px;margin-bottom:14px}
+.note{font-size:12px;color:var(--muted);margin-top:18px;border-left:3px solid var(--line);padding-left:10px}
+@media(max-width:860px){.side{display:none}body{padding:0}}
+/* phone */
+.phone{width:390px;height:820px;background:var(--bg);border-radius:44px;box-shadow:0 30px 80px rgba(10,40,30,.18),0 0 0 10px #10211c;overflow:hidden;position:relative;display:flex;flex-direction:column}
+@media(max-width:860px){.phone{width:100%;height:100vh;border-radius:0;box-shadow:none}}
+.top{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;padding:22px 20px 18px}
+.top .row{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.01em;display:flex;gap:8px;align-items:center}
+.logo i{width:26px;height:26px;border-radius:8px;background:#fff;color:var(--brand);display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:800}
+.lang{background:rgba(255,255,255,.18);border:0;color:#fff;font:600 12px Inter;padding:6px 10px;border-radius:99px;cursor:pointer}
+.shop{font-size:13px;opacity:.9;margin-top:10px}
+main{flex:1;overflow-y:auto;padding:16px 16px 90px}
+.screen{display:none;animation:fade .25s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:17px;margin:4px 0 12px}
+h3{font-size:14px;margin:18px 0 8px;color:var(--muted);font-weight:600}
+.card{background:var(--card);border-radius:var(--r);padding:14px;border:1px solid var(--line);margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi .v{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;margin-bottom:8px;font-size:13px;line-height:1.45}
+.alert b{display:block}
+.alert.red{background:var(--red-soft);color:#7d1c15}
+.alert.amber{background:var(--amber-soft);color:#6b4000}
+.alert.blue{background:var(--blue-soft);color:#173f7d}
+.alert.green{background:var(--brand-soft);color:#064a37}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:currentColor}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:15px;font:600 15px Inter,"Hind Siliguri";cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn:active{transform:scale(.99)}
+.big-scan{background:linear-gradient(135deg,#0f2b23,#0b7a5c);color:#fff;border-radius:20px;padding:20px;margin-bottom:12px;cursor:pointer}
+.big-scan .t{font-size:18px;font-weight:700}
+.big-scan .s{font-size:13px;opacity:.85;margin-top:4px}
+/* scanner */
+.rx{position:relative;border-radius:16px;overflow:hidden;background:#fbf8ef;border:1px solid #e9e1c9;height:300px;padding:18px 20px;font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;color:#1b2a6b;font-size:17px;line-height:1.75}
+.rx .hd{font-family:Inter;font-size:11px;color:#8a7f60;border-bottom:1px dashed #d9cfae;padding-bottom:6px;margin-bottom:8px}
+.beam{position:absolute;left:0;right:0;height:3px;background:var(--brand-2);box-shadow:0 0 18px 4px rgba(14,156,117,.55);top:0;display:none}
+.scanning .beam{display:block;animation:beam 1.6s ease-in-out infinite}
+@keyframes beam{0%{top:4%}50%{top:94%}100%{top:4%}}
+.steps{margin:14px 0;font-size:13px;color:var(--muted)}
+.steps div{padding:4px 0;opacity:.35;transition:.3s}
+.steps div.done{opacity:1;color:var(--brand)}
+/* result */
+.med{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.med .n{font-weight:600}
+.med .g{font-size:12px;color:var(--muted);margin-top:2px}
+.conf{font-size:11px;color:var(--muted);margin-top:6px}
+.pill{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.pill.access{background:var(--brand-soft);color:var(--brand)}
+.pill.watch{background:var(--amber-soft);color:var(--amber)}
+.pill.reserve{background:var(--red-soft);color:var(--red)}
+.pill.na{background:#eef1f0;color:var(--muted)}
+.stock{font-size:12px;margin-top:6px}
+.stock.ok{color:var(--brand)} .stock.low{color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.bar{height:8px;border-radius:99px;background:#eef1f0;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--brand)}
+.heat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.heat div{border-radius:10px;padding:10px 6px;font-size:11px;text-align:center;color:#fff;font-weight:600}
+.legend{display:flex;gap:10px;font-size:11px;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+/* nav */
+nav{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 14px}
+nav button{background:none;border:0;font:500 11px Inter,"Hind Siliguri";color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--brand)}
+.proto{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#10211c;color:#9fe3cc;font:600 10px Inter;padding:3px 12px;border-radius:0 0 10px 10px;z-index:5;letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<section class="side">
+  <div class="tag">Aethermind 2026 · Medical &amp; Healthcare · SDG 3.d</div>
+  <h1>Nirapod<span>Rx</span> — safe medicine at every corner pharmacy.</h1>
+  <p>An AI copilot for Bangladesh's drug shops. It reads handwritten prescriptions, matches them to the right medicine, stops unsafe antibiotic sales, and runs the shop's stock and expiry.</p>
+  <ol>
+    <li><b>Home</b>: today's sales and safety alerts</li>
+    <li><b>Scan Rx</b>: tap "Scan prescription" to see the decoding flow</li>
+    <li><b>Stock</b>: expiry risk and auto-reorder</li>
+    <li><b>Insights</b>: area antibiotic-pressure map</li>
+  </ol>
+  <p class="note">Static Round 1 prototype. All data on screen is simulated; no backend or AI model runs here (per rulebook §5.3).</p>
+</section>
+
+<div class="phone">
+  <div class="proto">PROTOTYPE · SIMULATED DATA</div>
+  <header class="top">
+    <div class="row">
+      <div class="logo"><i>℞</i>NirapodRx</div>
+      <button class="lang" id="langBtn">বাংলা</button>
+    </div>
+    <div class="shop" data-en="Rahman Pharmacy · Savar, Dhaka" data-bn="রহমান ফার্মেসি · সাভার, ঢাকা">Rahman Pharmacy · Savar, Dhaka</div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="screen on" id="home">
+      <div class="big-scan" onclick="go('scan')">
+        <div class="t" data-en="📷 Scan prescription" data-bn="📷 প্রেসক্রিপশন স্ক্যান করুন">📷 Scan prescription</div>
+        <div class="s" data-en="Handwritten Bangla or English. Result in ~5 seconds." data-bn="হাতে লেখা বাংলা বা ইংরেজি। ফল ~৫ সেকেন্ডে।">Handwritten Bangla or English. Result in ~5 seconds.</div>
+      </div>
+      <div class="kpis">
+        <div class="card kpi"><div class="v">৳18,420</div><div class="l" data-en="Today's sales" data-bn="আজকের বিক্রি">Today's sales</div></div>
+        <div class="card kpi"><div class="v">63</div><div class="l" data-en="Prescriptions scanned" data-bn="স্ক্যান করা প্রেসক্রিপশন">Prescriptions scanned</div></div>
+        <div class="card kpi"><div class="v" style="color:var(--red)">4</div><div class="l" data-en="Unsafe sales stopped" data-bn="ঝুঁকিপূর্ণ বিক্রি থামানো">Unsafe sales stopped</div></div>
+        <div class="card kpi"><div class="v" style="color:var(--amber)">৳6,150</div><div class="l" data-en="Stock expiring in 60 days" data-bn="৬০ দিনে মেয়াদ শেষ">Stock expiring in 60 days</div></div>
+      </div>
+      <h3 data-en="Needs your attention" data-bn="আপনার মনোযোগ দরকার">Needs your attention</h3>
+      <div class="alert red"><span class="dot"></span><div><b data-en="Antibiotic asked for without prescription" data-bn="প্রেসক্রিপশন ছাড়া অ্যান্টিবায়োটিক চাওয়া হয়েছে">Antibiotic asked for without prescription</b><span data-en="Azithromycin 500 · 10:42 AM. Counselling script shown, customer referred." data-bn="অ্যাজিথ্রোমাইসিন ৫০০ · সকাল ১০:৪২। পরামর্শ দেখানো হয়েছে, রোগীকে ডাক্তারের কাছে পাঠানো হয়েছে।">Azithromycin 500 · 10:42 AM. Counselling script shown, customer referred.</span></div></div>
+      <div class="alert amber"><span class="dot"></span><div><b data-en="Napa Extra: 3 strips expire on 12 Jan" data-bn="নাপা এক্সট্রা: ৩ পাতার মেয়াদ ১২ জানুয়ারি">Napa Extra: 3 strips expire on 12 Jan</b><span data-en="Sell first, or return to distributor before 15 Dec." data-bn="আগে বিক্রি করুন, অথবা ১৫ ডিসেম্বরের আগে ডিস্ট্রিবিউটরকে ফেরত দিন।">Sell first, or return to distributor before 15 Dec.</span></div></div>
+      <div class="alert blue"><span class="dot"></span><div><b data-en="Reorder suggested: Seclo 20" data-bn="পুনরায় অর্ডারের পরামর্শ: সেকলো ২০">Reorder suggested: Seclo 20</b><span data-en="Forecast: stock runs out in 3 days. 1 tap to order." data-bn="পূর্বাভাস: ৩ দিনে স্টক শেষ। ১ ট্যাপে অর্ডার।">Forecast: stock runs out in 3 days. 1 tap to order.</span></div></div>
+    </section>
+
+    <!-- SCAN -->
+    <section class="screen" id="scan">
+      <h2 data-en="Scan prescription" data-bn="প্রেসক্রিপশন স্ক্যান">Scan prescription</h2>
+      <div class="rx" id="rx">
+        <div class="hd">Dr. (sample) · MBBS, FCPS (Medicine) · Reg. A-XXXXX · Pt: M. Hossain, 34y, M</div>
+        Rx<br>
+        1. Tab. Azithro 500 — 1+0+0 × 3d<br>
+        2. Tab. Fexo 120 — 0+0+1 × 7d<br>
+        3. Cap. Omep 20 — 1+0+1 (a/c) × 14d<br>
+        4. Tab. Clarith 500 — 1+0+1 × 7d
+        <div class="beam"></div>
+      </div>
+      <div class="steps" id="steps">
+        <div data-en="① Cleaning image and finding medicine lines" data-bn="① ছবি পরিষ্কার ও ওষুধের লাইন শনাক্ত">① Cleaning image and finding medicine lines</div>
+        <div data-en="② Reading handwriting (Bangla + English)" data-bn="② হাতের লেখা পড়া (বাংলা + ইংরেজি)">② Reading handwriting (Bangla + English)</div>
+        <div data-en="③ Matching against 30,000+ Bangladeshi brands" data-bn="③ ৩০,০০০+ বাংলাদেশি ব্র্যান্ডের সাথে মিলানো">③ Matching against 30,000+ Bangladeshi brands</div>
+        <div data-en="④ Safety checks: antibiotics, dose, interactions" data-bn="④ নিরাপত্তা যাচাই: অ্যান্টিবায়োটিক, ডোজ, মিথস্ক্রিয়া">④ Safety checks: antibiotics, dose, interactions</div>
+      </div>
+      <button class="btn" id="scanBtn" onclick="runScan()" data-en="📷 Capture & decode" data-bn="📷 ছবি তুলুন ও পড়ুন">📷 Capture &amp; decode</button>
+    </section>
+
+    <!-- RESULT -->
+    <section class="screen" id="result">
+      <h2 data-en="Decoded prescription" data-bn="পড়া প্রেসক্রিপশন">Decoded prescription</h2>
+      <div class="alert red"><span class="dot"></span><div><b data-en="Two macrolide antibiotics on one prescription" data-bn="একই প্রেসক্রিপশনে দুটি ম্যাক্রোলাইড অ্যান্টিবায়োটিক">Two macrolide antibiotics on one prescription</b><span data-en="Azithromycin + Clarithromycin: same class, raised QT risk. Call the prescriber before dispensing." data-bn="অ্যাজিথ্রোমাইসিন + ক্লারিথ্রোমাইসিন: একই শ্রেণি, হৃদ্‌স্পন্দনের ঝুঁকি। দেওয়ার আগে ডাক্তারকে ফোন করুন।">Azithromycin + Clarithromycin: same class, raised QT risk. Call the prescriber before dispensing.</span></div></div>
+      <div class="card"><div class="med"><div><div class="n">Azithro 500 mg</div><div class="g">Azithromycin · 1 tab daily × 3 days · qty 3</div></div><span class="pill watch">WATCH</span></div><div class="stock ok">In stock: 42 · ৳40/tab</div><div class="conf">Read confidence 97%</div></div>
+      <div class="card"><div class="med"><div><div class="n">Fexo 120 mg</div><div class="g">Fexofenadine · 1 tab night × 7 days · qty 7</div></div><span class="pill na">NON-ANTIBIOTIC</span></div><div class="stock ok">In stock: 120 · ৳9/tab</div><div class="conf">Read confidence 95%</div></div>
+      <div class="card"><div class="med"><div><div class="n">Omep 20 mg</div><div class="g">Omeprazole · 1 cap twice before meals × 14 days · qty 28</div></div><span class="pill na">NON-ANTIBIOTIC</span></div><div class="stock low">Low stock: 18 left. Generic swap: Seclo 20 (in stock)</div><div class="conf">Read confidence 92%</div></div>
+      <div class="card"><div class="med"><div><div class="n">Clarith 500 mg</div><div class="g">Clarithromycin · 1 tab twice × 7 days · qty 14</div></div><span class="pill watch">WATCH</span></div><div class="stock ok">In stock: 30 · ৳55/tab</div><div class="conf" style="color:var(--amber)">Read confidence 71%: please confirm this line</div></div>
+      <div class="card" style="background:var(--brand-soft);border-color:#c5e8db">
+        <b style="font-size:14px">Bill: ৳1,331</b>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Bangla dose card printed / sent by SMS to the patient. Antibiotic course logged (anonymised) for area resistance tracking.</div>
+      </div>
+      <button class="btn" onclick="go('home')" data-en="✓ Dispense after prescriber call" data-bn="✓ ডাক্তারের সাথে কথা বলে ওষুধ দিন">✓ Dispense after prescriber call</button>
+      <div style="height:8px"></div>
+      <button class="btn ghost" onclick="go('scan')" data-en="Scan another" data-bn="আরেকটি স্ক্যান">Scan another</button>
+    </section>
+
+    <!-- STOCK -->
+    <section class="screen" id="stock">
+      <h2 data-en="Stock & expiry" data-bn="স্টক ও মেয়াদ">Stock &amp; expiry</h2>
+      <div class="card">
+        <div style="font-size:13px;color:var(--muted)" data-en="Money locked in near-expiry stock" data-bn="মেয়াদোত্তীর্ণ প্রায় স্টকে আটকে থাকা টাকা">Money locked in near-expiry stock</div>
+        <div style="font-size:26px;font-weight:700;color:var(--amber)">৳6,150</div>
+        <div class="bar"><i style="width:34%;background:var(--amber)"></i></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Down from ৳17,900 last quarter</div>
+      </div>
+      <table class="card" style="padding:4px 12px">
+        <tr><th>Item</th><th>Qty</th><th>Expires</th><th>Action</th></tr>
+        <tr><td>Napa Extra</td><td>30</td><td style="color:var(--red)">12 Jan</td><td>Sell first</td></tr>
+        <tr><td>Monas 10</td><td>45</td><td style="color:var(--amber)">03 Feb</td><td>Return</td></tr>
+        <tr><td>Ceftron 1g inj.</td><td>6</td><td style="color:var(--amber)">20 Feb</td><td>Return</td></tr>
+        <tr><td>Seclo 20</td><td>14</td><td>Oct '27</td><td style="color:var(--blue)">Reorder</td></tr>
+      </table>
+      <h3 data-en="Suggested order (from your sales forecast)" data-bn="প্রস্তাবিত অর্ডার (বিক্রির পূর্বাভাস থেকে)">Suggested order (from your sales forecast)</h3>
+      <div class="card" style="font-size:13px;line-height:1.8">Seclo 20 × 200 · Fexo 120 × 100 · Napa × 500<br><span style="color:var(--muted)">Distributor: (partner) · delivery tomorrow</span></div>
+      <button class="btn" data-en="Send order to distributor" data-bn="ডিস্ট্রিবিউটরকে অর্ডার পাঠান">Send order to distributor</button>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="screen" id="insights">
+      <h2 data-en="Area antibiotic pressure" data-bn="এলাকার অ্যান্টিবায়োটিক চাপ">Area antibiotic pressure</h2>
+      <div class="card">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Share of antibiotic sales that are WHO "Watch/Reserve" group, by union (last 30 days, anonymised)</div>
+        <div class="heat">
+          <div style="background:#0e9c75">Ashulia<br>22%</div><div style="background:#d18a12">Savar<br>41%</div><div style="background:#c8372d">Hemayetpur<br>58%</div><div style="background:#0e9c75">Birulia<br>19%</div>
+          <div style="background:#d18a12">Tetuljhora<br>37%</div><div style="background:#0e9c75">Bongaon<br>24%</div><div style="background:#c8372d">Kaundia<br>52%</div><div style="background:#d18a12">Pathalia<br>33%</div>
+        </div>
+        <div class="legend"><span style="--c:#0e9c75">&lt;30%</span><span style="--c:#d18a12">30–50%</span><span style="--c:#c8372d">&gt;50%</span></div>
+      </div>
+      <h3 data-en="Your shop this month" data-bn="এই মাসে আপনার দোকান">Your shop this month</h3>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>Antibiotics sold with valid Rx</span><b>81%</b></div>
+        <div class="bar"><i style="width:81%"></i></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">Area average 54%. You qualify for the <b style="color:var(--brand)">NirapodRx Safe Pharmacy</b> badge shown on Google Maps and in the patient app.</div>
+      </div>
+      <div class="alert green"><span class="dot"></span><div><b>Why this matters</b>Every logged course feeds a near-real-time map that public-health teams can use alongside lab-based AMR surveillance (SDG indicator 3.d.2).</div></div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="on" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-en="Home" data-bn="হোম">Home</span></button>
+    <button data-go="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span data-en="Scan Rx" data-bn="স্ক্যান">Scan Rx</span></button>
+    <button data-go="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg><span data-en="Stock" data-bn="স্টক">Stock</span></button>
+    <button data-go="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-en="Insights" data-bn="তথ্য">Insights</span></button>
+  </nav>
+</div>
+
+<script>
+// Static prototype: navigation and a simulated scan. No AI, no backend.
+const screens=[...document.querySelectorAll('.screen')];
+const navBtns=[...document.querySelectorAll('nav button')];
+function go(id){
+  screens.forEach(s=>s.classList.toggle('on',s.id===id));
+  const tab=id==='result'?'scan':id;
+  navBtns.forEach(b=>b.classList.toggle('on',b.dataset.go===tab));
+  document.querySelector('main').scrollTop=0;
+  if(id==='scan')resetScan();
+}
+navBtns.forEach(b=>b.onclick=()=>go(b.dataset.go));
+function resetScan(){
+  document.getElementById('rx').classList.remove('scanning');
+  document.querySelectorAll('#steps div').forEach(d=>d.classList.remove('done'));
+  const b=document.getElementById('scanBtn');b.disabled=false;b.style.opacity=1;
+}
+function runScan(){
+  const rx=document.getElementById('rx'),b=document.getElementById('scanBtn');
+  rx.classList.add('scanning');b.disabled=true;b.style.opacity=.6;
+  const steps=[...document.querySelectorAll('#steps div')];
+  steps.forEach((s,i)=>setTimeout(()=>s.classList.add('done'),700*(i+1)));
+  setTimeout(()=>go('result'),700*steps.length+500);
+}
+let lang='en';
+document.getElementById('langBtn').onclick=function(){
+  lang=lang==='en'?'bn':'en';
+  this.textContent=lang==='en'?'বাংলা':'English';
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang];el.classList.toggle('bn',lang==='bn')});
+};
+</script>
+</body>
+</html>

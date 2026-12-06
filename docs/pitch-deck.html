@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NirapodRx — Aethermind 2026 Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#0f1f1a;background:#888}
+.s{width:1280px;height:720px;background:#fff;position:relative;overflow:hidden;padding:56px 64px;page-break-after:always;margin:0 auto 20px}
+@media print{body{background:#fff}.s{margin:0}}
+.k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0b7a5c}
+h1{font-size:44px;line-height:1.08;letter-spacing:-.025em;margin:10px 0 18px;max-width:1050px}
+h1 em{font-style:normal;color:#0b7a5c}
+p,li{font-size:17px;line-height:1.5;color:#33433e}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.c{background:#f3f7f5;border-radius:16px;padding:20px}
+.c h4{font-size:16px;margin-bottom:6px}
+.c p,.c li{font-size:14.5px}
+.big{font-size:40px;font-weight:800;letter-spacing:-.03em;color:#0b7a5c;line-height:1}
+.big.r{color:#c8372d}
+.small{font-size:12px;color:#6b7b76}
+.foot{position:absolute;left:64px;right:64px;bottom:24px;display:flex;justify-content:space-between;font-size:11px;color:#8a9893}
+.dark{background:linear-gradient(135deg,#0f2b23,#0b7a5c);color:#fff}
+.dark p,.dark li{color:#d6efe6}.dark .k{color:#9fe3cc}.dark h1 em{color:#9fe3cc}
+ul{padding-left:20px}
+.flow{display:flex;gap:10px;align-items:stretch;margin-top:8px}
+.flow .c{flex:1}
+.flow .arr{align-self:center;font-size:22px;color:#0b7a5c}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#0b7a5c;color:#fff;font-weight:700;font-size:13px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 10px;border-bottom:1px solid #e2eae7;text-align:left;vertical-align:top}
+th{font-size:12px;color:#6b7b76;text-transform:uppercase;letter-spacing:.06em}
+.yes{color:#0b7a5c;font-weight:700}.no{color:#b8c3bf}
+.arch{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.arch .c{border-top:4px solid #0b7a5c}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.days div{background:#f3f7f5;border-radius:10px;padding:10px;font-size:12.5px;line-height:1.4}
+.days b{display:block;color:#0b7a5c;font-size:12px}
+</style>
+</head>
+<body>
+
+<!-- 1 PROBLEM -->
+<section class="s dark">
+  <div class="k">NirapodRx · Medical &amp; Healthcare · Aethermind 2026</div>
+  <h1>Bangladesh's real "doctor" is the corner pharmacy. <em>Nobody is checking what it sells.</em></h1>
+  <div class="g3" style="margin-top:26px">
+    <div><div class="big" style="color:#fff">~2 lakh</div><p>retail drug shops; about half estimated unlicensed. For most people, the first and only point of care.<sup>1</sup></p></div>
+    <div><div class="big" style="color:#ffb4ac">45–51%</div><p>of antibiotics sold in Dhaka pharmacies without a registered doctor's prescription.<sup>2,3</sup></p></div>
+    <div><div class="big" style="color:#fff">~2/3</div><p>of health spending is out-of-pocket, and ~65% of that is spent at private drug shops.<sup>1</sup></p></div>
+  </div>
+  <div class="g3" style="margin-top:30px">
+    <div class="c" style="background:rgba(255,255,255,.08)"><h4>Unreadable prescriptions</h4><p>Handwritten Rx + 30,000+ look-alike brand names = wrong medicine and wrong dose, read by a dispenser with no formal training.</p></div>
+    <div class="c" style="background:rgba(255,255,255,.08)"><h4>Antibiotic misuse → superbugs</h4><p>AMR is linked to 1.27M deaths a year worldwide.<sup>4</sup> Bangladesh has almost no data on where misuse happens.</p></div>
+    <div class="c" style="background:rgba(255,255,255,.08)"><h4>Shops run on paper</h4><p>Stock-outs, expired stock written off, no sales records. So no credit, no data, no reason to change.</p></div>
+  </div>
+  <div class="foot" style="color:#9fc9bb"><span>1 Saha &amp; Hossain, J Pharm Policy Pract 2017 · 2 Dhaka cross-sectional study, PMC12744235 · 3 icddr,b drug-seller study, J Pharm Policy Pract 2021 · 4 Lancet GRAM 2022</span><span>1 / 7</span></div>
+</section>
+
+<!-- 2 SOLUTION -->
+<section class="s">
+  <div class="k">Solution</div>
+  <h1>An AI copilot that makes every pharmacy <em>safer and more profitable at the same time.</em></h1>
+  <div class="flow">
+    <div class="c"><div class="num">1</div><h4>Snap the prescription</h4><p>Phone camera. Handwritten Bangla/English, any doctor.</p></div><div class="arr">→</div>
+    <div class="c"><div class="num">2</div><h4>AI decodes it</h4><p>Handwriting reading + matching to a Bangladesh brand→generic database, with a confidence score for each line.</p></div><div class="arr">→</div>
+    <div class="c"><div class="num">3</div><h4>Safety check</h4><p>Flags WHO Watch/Reserve antibiotics, duplicate classes, dose and interaction errors. Gives a Bangla counselling script.</p></div><div class="arr">→</div>
+    <div class="c"><div class="num">4</div><h4>Sell, track, reorder</h4><p>Bill, Bangla dose card by SMS, stock deducted, expiry alerts, forecast-based reorder.</p></div>
+  </div>
+  <div class="g2" style="margin-top:26px">
+    <div class="c" style="background:#e3f4ee"><h4>Why the shopkeeper uses it (the hook)</h4><ul><li>Faster billing, fewer dispensing mistakes</li><li>Less money lost to expired stock</li><li>Never run out of fast movers</li><li>"Safe Pharmacy" badge brings in customers</li></ul></div>
+    <div class="c"><h4>What the country gets (the impact)</h4><ul><li>Fewer wrong-medicine and wrong-dose errors</li><li>Antibiotic sales nudged toward prescriptions</li><li>First near-real-time, area-level map of antibiotic use</li><li>Digital sales history that can unlock shop credit later</li></ul></div>
+  </div>
+  <div class="foot"><span>Live prototype: (your GitHub Pages link)</span><span>2 / 7</span></div>
+</section>
+
+<!-- 3 MARKET -->
+<section class="s">
+  <div class="k">Market &amp; validation</div>
+  <h1>A large, underserved B2B market, <em>and buyers who already pay for this data.</em></h1>
+  <div class="g2">
+    <div>
+      <div class="g3">
+        <div class="c"><div class="small">TAM</div><div class="big">2 lakh</div><p>drug shops<br>≈ ৳120 cr/yr software</p></div>
+        <div class="c"><div class="small">SAM</div><div class="big">~1 lakh</div><p>licensed shops with a smartphone</p></div>
+        <div class="c"><div class="small">SOM (Y3)</div><div class="big">10,000</div><p>shops, Dhaka + Chattogram first</p></div>
+      </div>
+      <p class="small" style="margin-top:10px">TAM = 2 lakh × ৳499 × 12. Data side: Bangladesh pharma market ≈ US$3.3B/yr (IQVIA MAT 2026), where companies pay for sales audits and field-force reports.</p>
+      <div class="c" style="margin-top:14px;background:#fff7e8"><h4>Field validation (fill in before 5 Dec)</h4><p>__ pharmacies interviewed in __ areas. __% read a handwritten Rx wrong in the past month. __% lost money to expiry. __% would pay ৳499/month. Quote: "…"</p></div>
+    </div>
+    <div>
+      <table>
+        <tr><th>Alternative</th><th>Reads Rx</th><th>Antibiotic safety</th><th>Stock / expiry</th><th>Area AMR data</th></tr>
+        <tr><td>Paper khata / Excel</td><td class="no">—</td><td class="no">—</td><td class="no">manual</td><td class="no">—</td></tr>
+        <tr><td>Desktop pharmacy POS</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td></tr>
+        <tr><td>E-pharmacies (Arogga, Osudpotro)</td><td class="no">upload only</td><td class="no">—</td><td class="no">their own</td><td class="no">—</td></tr>
+        <tr><td>Generic OCR / chatbots</td><td class="no">printed only</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td><b>NirapodRx</b></td><td class="yes">✓ handwritten</td><td class="yes">✓ WHO AWaRe</td><td class="yes">✓ forecast</td><td class="yes">✓</td></tr>
+      </table>
+      <p style="margin-top:14px;font-size:15px"><b>Beachhead:</b> licensed shops in peri-urban Dhaka (Savar, Gazipur, Narayanganj): high volume, smartphone-ready, and close enough to visit in person.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Shop counts: Saha &amp; Hossain 2017 (1.07 lakh licensed + similar unlicensed estimated). Market: IQVIA via industry reports; verify before final.</span><span>3 / 7</span></div>
+</section>
+
+<!-- 4 BUSINESS MODEL -->
+<section class="s">
+  <div class="k">Business model · Lean Canvas</div>
+  <h1>Shops pay for convenience. <em>Pharma and public health pay for the insight.</em></h1>
+  <div class="g4">
+    <div class="c"><h4>① Shop SaaS</h4><p><b>Free:</b> billing + stock<br><b>Pro ৳499/mo:</b> unlimited Rx scans, expiry + reorder AI, SMS dose cards, Safe badge</p></div>
+    <div class="c"><h4>② Distributor orders</h4><p>1–2% commission on one-tap reorders sent to partner distributors.</p></div>
+    <div class="c"><h4>③ Demand insights</h4><p>Anonymised, area-level sell-out data for pharma brand teams. ৳10–30 lakh/yr per company. 300+ manufacturers.</p></div>
+    <div class="c"><h4>④ AMR surveillance</h4><p>Dashboards for public-health agencies, NGOs and donors, funded by contracts and grants.</p></div>
+  </div>
+  <div class="g2" style="margin-top:20px">
+    <div class="c" style="background:#e3f4ee">
+      <h4>Unit economics per Pro shop (assumptions)</h4>
+      <table>
+        <tr><td>ARPU (SaaS + commission)</td><td><b>≈ ৳650/mo</b></td></tr>
+        <tr><td>Serving cost (AI inference, SMS, cloud)</td><td>≈ ৳150/mo</td></tr>
+        <tr><td>CAC (field agent + distributor channel)</td><td>≈ ৳1,200</td></tr>
+        <tr><td>Payback</td><td><b>≈ 2.4 months</b></td></tr>
+        <tr><td>Data revenue</td><td>pure upside on top of SaaS</td></tr>
+      </table>
+    </div>
+    <div class="c">
+      <h4>Unfair advantage</h4>
+      <ul><li>Our own labelled dataset of Bangladeshi handwritten prescriptions grows with every scan. It is hard to copy.</li><li>Network effect: more shops → better area data → more data revenue → cheaper Pro plan.</li><li>Distribution through distributors' existing daily visits to shops.</li></ul>
+      <h4 style="margin-top:10px">Year 3 target</h4><p>10,000 Pro shops ≈ ৳7.8 cr ARR from SaaS + ৳3–5 cr from data</p>
+    </div>
+  </div>
+  <div class="foot"><span>All prices and costs are planning assumptions, to be validated in pilot.</span><span>4 / 7</span></div>
+</section>
+
+<!-- 5 TECH -->
+<section class="s">
+  <div class="k">How it works · Technical feasibility</div>
+  <h1>Not a ChatGPT wrapper: <em>a pipeline with our own data, matching and rules.</em></h1>
+  <div class="arch">
+    <div class="c"><h4>Client</h4><p>Next.js PWA in Bangla and English, works offline-first on ৳10k Android phones. Camera capture with blur and glare checks.</p></div>
+    <div class="c"><h4>Rx reading engine</h4><p>OpenCV clean-up → line segmentation → vision-language model reads each line → <b>our fuzzy matcher</b> against a DGDA brand/generic DB (strength, form, dose pattern "1+0+1") → confidence score; low confidence goes to human confirmation.</p></div>
+    <div class="c"><h4>Safety engine</h4><p>Our rules: WHO AWaRe antibiotic classes, duplicate-class detection, max-dose by age, key interactions, no-Rx antibiotic counselling flow.</p></div>
+    <div class="c"><h4>Data layer</h4><p>FastAPI + PostgreSQL. Demand forecasting (gradient boosting) for reorder and expiry. Anonymised aggregation for area maps (k-anonymity ≥ 10 shops).</p></div>
+  </div>
+  <div class="days">
+    <div><b>Day 1–2</b>Brand DB import, schema, auth, PWA shell</div>
+    <div><b>Day 3–4</b>Rx pipeline v1 + fuzzy matcher, test set of 200 Rx</div>
+    <div><b>Day 5–6</b>Safety engine, billing, stock, Bangla SMS card</div>
+    <div><b>Day 7–8</b>Forecast + expiry, area dashboard</div>
+    <div><b>Day 9–10</b>Pilot in 3 real shops, accuracy report, polish</div>
+  </div>
+  <p style="margin-top:14px;font-size:14.5px"><b>Success metric for Demo Day:</b> medicine-level match accuracy on a held-out set of real prescriptions, reported honestly, plus live demo in a real shop's flow.</p>
+  <div class="foot"><span>Round 1 repo holds only the static mockup and docs, per rulebook §5.3. All backend and AI code is written 11–20 Dec.</span><span>5 / 7</span></div>
+</section>
+
+<!-- 6 SDG -->
+<section class="s">
+  <div class="k">UN SDG alignment</div>
+  <h1>Primary: <em>SDG Target 3.d</em> (early warning and reduction of health risks, incl. AMR). Secondary: <em>3.8</em> (safe, effective, quality medicines).</h1>
+  <div class="g2">
+    <div class="c">
+      <h4>How NirapodRx moves the needle</h4>
+      <ul><li><b>3.d / indicator 3.d.2 (AMR):</b> fewer antibiotics sold without a prescription → less resistance pressure; area-level antibiotic-use map complements lab-based surveillance.</li><li><b>3.8 (quality medicines):</b> right medicine, right dose, fewer dispensing errors at the point where most Bangladeshis get care.</li><li><b>8.3 (small businesses):</b> digital records formalise micro-retailers.</li></ul>
+    </div>
+    <div>
+      <table>
+        <tr><th>Indicator we track</th><th>Baseline</th><th>Pilot target</th></tr>
+        <tr><td>Antibiotics dispensed with a valid Rx (partner shops)</td><td>~36–50%<sup>2,3</sup></td><td>≥ 70% in 6 months</td></tr>
+        <tr><td>Watch/Reserve share of antibiotic sales</td><td>measured at onboarding</td><td>−15%</td></tr>
+        <tr><td>Dispensing errors caught per 1,000 Rx</td><td>unknown today</td><td>reported monthly</td></tr>
+        <tr><td>Value of expired stock per shop</td><td>measured at onboarding</td><td>−50%</td></tr>
+      </table>
+      <p class="small" style="margin-top:10px">Every number is logged automatically by the product, so impact is measured, not claimed.</p>
+    </div>
+  </div>
+  <div class="foot"><span>2 PMC12744235 (Dhaka, 2024–25) · 3 icddr,b 2021</span><span>6 / 7</span></div>
+</section>
+
+<!-- 7 GTM + TEAM -->
+<section class="s dark">
+  <div class="k">Go-to-market · Team</div>
+  <h1>Pilot in 3 shops in December. <em>10,000 shops in three years.</em></h1>
+  <div class="g3">
+    <div class="c" style="background:rgba(255,255,255,.08)"><h4>0–3 months</h4><p>20 pilot shops in Savar/Mirpur, free Pro. Prove time saved, errors caught and expiry cut. Collect 5,000 labelled prescriptions.</p></div>
+    <div class="c" style="background:rgba(255,255,255,.08)"><h4>3–12 months</h4><p>Partner 2 distributors whose sales reps onboard shops on their daily rounds. Pharmacy associations. 1,000 paying shops. First pharma insight contract.</p></div>
+    <div class="c" style="background:rgba(255,255,255,.08)"><h4>12–36 months</h4><p>Chattogram, Sylhet, Rajshahi. AMR dashboard with public-health partners. Shop credit scoring from sales history (with MFIs).</p></div>
+  </div>
+  <div class="g4" style="margin-top:26px">
+    <div><p><b style="color:#fff">[Name]</b><br>Team lead · product &amp; business</p></div>
+    <div><p><b style="color:#fff">[Name]</b><br>ML / computer vision</p></div>
+    <div><p><b style="color:#fff">[Name]</b><br>Full-stack (Next.js, FastAPI)</p></div>
+    <div><p><b style="color:#fff">[Name]</b><br>Pharmacy / public-health research</p></div>
+  </div>
+  <p style="margin-top:26px;font-size:20px;color:#fff"><b>NirapodRx</b> · নিরাপদ ওষুধ, প্রতিটি ফার্মেসিতে · Safe medicine at every corner pharmacy.</p>
+  <div class="foot" style="color:#9fc9bb"><span>GitHub: (link) · Prototype: (link) · Video: (link)</span><span>7 / 7</span></div>
+</section>
+
+</body>
+</html>
