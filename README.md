@@ -7,7 +7,7 @@ An AI copilot for Bangladesh's ~2 lakh retail pharmacies. It reads handwritten p
 - **Category:** Medical & Healthcare, Aethermind 2026 (BUCC)
 - **UN SDG:** Target **3.d** (health-risk reduction, incl. antimicrobial resistance, indicator 3.d.2). Secondary: **3.8** (access to safe, quality medicines)
 - **Live prototype:** https://mohammadyaksafu.github.io/nirapodrx/
-- **Pitch deck:** <Google Drive link>
+- **Pitch deck:** https://drive.google.com/file/d/1n9OsFcBJjxloUA0xAcbjgpiVcbLZ-XLn/view?usp=sharing
 - **Video:** <YouTube link>
 
 ## Round 1 status
